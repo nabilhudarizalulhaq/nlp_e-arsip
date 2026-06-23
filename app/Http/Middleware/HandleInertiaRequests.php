@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Support\Role;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -27,9 +26,8 @@ class HandleInertiaRequests extends Middleware
                     'id' => $user->id,
                     'name' => $user->name,
                     'email' => $user->email,
-                    'role' => Role::normalize($user->role),
-                    'role_label' => Role::label($user->role),
-                    'is_active' => (bool) $user->is_active,
+                    'role' => strtolower($user->role),
+                    'is_active' => (bool) ($user->is_active ?? true),
                 ] : null,
             ],
 

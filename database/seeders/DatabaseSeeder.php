@@ -3,11 +3,6 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Database\Seeders\UserSeeder;
-use Database\Seeders\ActivityLogSeeder;
-use Database\Seeders\SuratSeeder;
-use Database\Seeders\ArsipSeeder;
-use Database\Seeders\NlpResultSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,10 +10,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
-            // ActivityLogSeeder::class,
-            // SuratSeeder::class,
-            // ArsipSeeder::class,
-            // NlpResultSeeder::class,
+            SuratSeeder::class,
+            NlpResultSeeder::class,
+            ArsipSeeder::class,
+            ActivityLogSeeder::class,
         ]);
     }
 }

@@ -14,7 +14,6 @@ class UserSeeder extends Seeder
             ['email' => 'superadmin@campaka.desa.id'],
             [
                 'name' => 'Super Admin',
-                'email' => 'superadmin@campaka.desa.id',
                 'password' => Hash::make('password'),
                 'role' => 'superadmin',
                 'is_active' => true,
@@ -25,7 +24,6 @@ class UserSeeder extends Seeder
             ['email' => 'admin@campaka.desa.id'],
             [
                 'name' => 'Admin Desa',
-                'email' => 'admin@campaka.desa.id',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
                 'is_active' => true,
@@ -36,7 +34,6 @@ class UserSeeder extends Seeder
             ['email' => 'staff@campaka.desa.id'],
             [
                 'name' => 'Staff Desa',
-                'email' => 'staff@campaka.desa.id',
                 'password' => Hash::make('password'),
                 'role' => 'staff',
                 'is_active' => true,
