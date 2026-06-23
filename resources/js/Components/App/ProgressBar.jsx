@@ -1,0 +1,1 @@
+export default function ProgressBar({ value=0 }) { return <div className="h-1.5 overflow-hidden rounded-full bg-gray-100"><div className={`h-full rounded-full ${value>=90?'bg-green-500':value>=75?'bg-yellow-400':'bg-red-400'}`} style={{width:`${Math.min(Number(value||0),100)}%`}} /></div>; }

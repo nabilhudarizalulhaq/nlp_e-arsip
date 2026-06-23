@@ -1,0 +1,7 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\Surat; use Illuminate\Http\Request; use Inertia\Inertia;
+class LaporanController extends Controller {
+    public function index(Request $request){ $year=$request->tahun ?: now()->year; $query=Surat::whereYear('tanggal_surat',$year); if($request->bulan) $query->whereMonth('tanggal_surat',$request->bulan); return Inertia::render('Laporan/Index',['filters'=>['tahun'=>(int)$year,'bulan'=>$request->bulan],'summary'=>['total'=>(clone $query)->count(),'terklasifikasi'=>(clone $query)->where('status_klasifikasi','Terklasifikasi')->count(),'review'=>(clone $query)->where('status_klasifikasi','Review Manual')->count(),'avg_confidence'=>round((clone $query)->avg('confidence_score') ?? 0,2)],'monthly'=>Surat::selectRaw("DATE_FORMAT(tanggal_surat, '%b') as bulan, COUNT(*) as total")->whereYear('tanggal_surat',$year)->groupBy('bulan')->orderByRaw('MIN(tanggal_surat)')->get(),'category'=>(clone $query)->selectRaw('kategori, COUNT(*) as total')->groupBy('kategori')->get()]); }
+    public function exportCsv(){ return response()->streamDownload(function(){ $out=fopen('php://output','w'); fputcsv($out,['Nomor','Pemohon','Jenis','Kategori','Tanggal','Confidence','Status']); Surat::latest()->chunk(100,function($rows)use($out){foreach($rows as $r) fputcsv($out,[$r->nomor_surat,$r->nama_pemohon,$r->jenis_surat,$r->kategori,$r->tanggal_surat?->format('Y-m-d'),$r->confidence_score,$r->status_klasifikasi]);}); fclose($out); },'laporan-e-arsip.csv',['Content-Type'=>'text/csv']); }
+}
